@@ -1,0 +1,350 @@
+{
+  "timestamp": "2026-12-20T19:41:17.400044+00:00",
+  "mode": "tools",
+  "model": "gemini-3.1-flash-lite",
+  "tools": [
+    {
+      "id": "T00",
+      "case": "Exactly six read-only-oriented exposed tools",
+      "status": "pass",
+      "latency_ms": 11.48,
+      "actual": [
+        "check_stock",
+        "get_inventory_summary",
+        "get_low_stock_products",
+        "get_product_details",
+        "get_sales_summary",
+        "search_products"
+      ]
+    },
+    {
+      "id": "T01",
+      "case": "Product search",
+      "tool": "search_products",
+      "arguments": {
+        "query": "headphones"
+      },
+      "status": "pass",
+      "actual": {
+        "count": 1,
+        "products": [
+          {
+            "sku": "P003",
+            "name": "Headphones",
+            "category": "Audio",
+            "price_minor": 450000,
+            "stock_quantity": 15,
+            "reorder_threshold": 5,
+            "currency": "PKR",
+            "price_pkr": "4500.00"
+          }
+        ]
+      },
+      "latency_ms": 15.92
+    },
+    {
+      "id": "T02",
+      "case": "Case-insensitive search",
+      "tool": "search_products",
+      "arguments": {
+        "query": "HEADPHONES"
+      },
+      "status": "pass",
+      "actual": {
+        "count": 1,
+        "products": [
+          {
+            "sku": "P003",
+            "name": "Headphones",
+            "category": "Audio",
+            "price_minor": 450000,
+            "stock_quantity": 15,
+            "reorder_threshold": 5,
+            "currency": "PKR",
+            "price_pkr": "4500.00"
+          }
+        ]
+      },
+      "latency_ms": 13.77
+    },
+    {
+      "id": "T03",
+      "case": "Unknown search",
+      "tool": "search_products",
+      "arguments": {
+        "query": "nonexistent_fixture_product"
+      },
+      "status": "pass",
+      "actual": {
+        "count": 0,
+        "products": []
+      },
+      "latency_ms": 13.51
+    },
+    {
+      "id": "T04",
+      "case": "Product details",
+      "tool": "get_product_details",
+      "arguments": {
+        "sku": "P003"
+      },
+      "status": "pass",
+      "actual": {
+        "sku": "P003",
+        "name": "Headphones",
+        "category": "Audio",
+        "price_minor": 450000,
+        "stock_quantity": 15,
+        "reorder_threshold": 5,
+        "currency": "PKR",
+        "price_pkr": "4500.00"
+      },
+      "latency_ms": 12.21
+    },
+    {
+      "id": "T05",
+      "case": "Insufficient stock",
+      "tool": "check_stock",
+      "arguments": {
+        "sku": "P002",
+        "requested_quantity": 5
+      },
+      "status": "pass",
+      "actual": {
+        "sku": "P002",
+        "name": "Wireless Mouse",
+        "available_quantity": 2,
+        "reorder_threshold": 5,
+        "status": "low_stock",
+        "requested_quantity": 5,
+        "can_fulfill": false
+      },
+      "latency_ms": 17.61
+    },
+    {
+      "id": "T06",
+      "case": "Out-of-stock product",
+      "tool": "check_stock",
+      "arguments": {
+        "sku": "P004",
+        "requested_quantity": 1
+      },
+      "status": "pass",
+      "actual": {
+        "sku": "P004",
+        "name": "HDMI Cable",
+        "available_quantity": 0,
+        "reorder_threshold": 5,
+        "status": "out_of_stock",
+        "requested_quantity": 1,
+        "can_fulfill": false
+      },
+      "latency_ms": 13.98
+    },
+    {
+      "id": "T07",
+      "case": "Low stock",
+      "tool": "get_low_stock_products",
+      "arguments": {},
+      "status": "pass",
+      "actual": {
+        "total_count": 4,
+        "count": 4,
+        "products": [
+          {
+            "sku": "P004",
+            "name": "HDMI Cable",
+            "category": "Cables",
+            "price_minor": 90000,
+            "stock_quantity": 0,
+            "reorder_threshold": 5,
+            "currency": "PKR",
+            "price_pkr": "900.00"
+          },
+          {
+            "sku": "P002",
+            "name": "Wireless Mouse",
+            "category": "Accessories",
+            "price_minor": 180000,
+            "stock_quantity": 2,
+            "reorder_threshold": 5,
+            "currency": "PKR",
+            "price_pkr": "1800.00"
+          },
+          {
+            "sku": "P001",
+            "name": "USB Keyboard",
+            "category": "Accessories",
+            "price_minor": 250000,
+            "stock_quantity": 3,
+            "reorder_threshold": 5,
+            "currency": "PKR",
+            "price_pkr": "2500.00"
+          },
+          {
+            "sku": "P007",
+            "name": "USB-C Charger",
+            "category": "Power",
+            "price_minor": 280000,
+            "stock_quantity": 5,
+            "reorder_threshold": 5,
+            "currency": "PKR",
+            "price_pkr": "2800.00"
+          }
+        ]
+      },
+      "latency_ms": 15.32
+    },
+    {
+      "id": "T08",
+      "case": "December sales totals",
+      "tool": "get_sales_summary",
+      "arguments": {
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-17"
+      },
+      "status": "pass",
+      "actual": {
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-17",
+        "sales_count": 10,
+        "units_sold": 25,
+        "revenue_minor": 6200000,
+        "currency": "PKR",
+        "revenue_pkr": "62000.00"
+      },
+      "latency_ms": 11.2
+    },
+    {
+      "id": "T09",
+      "case": "Empty sales period",
+      "tool": "get_sales_summary",
+      "arguments": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-30"
+      },
+      "status": "pass",
+      "actual": {
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-30",
+        "sales_count": 0,
+        "units_sold": 0,
+        "revenue_minor": 0,
+        "currency": "PKR",
+        "revenue_pkr": "0.00"
+      },
+      "latency_ms": 9.27
+    },
+    {
+      "id": "T10",
+      "case": "Inventory totals",
+      "tool": "get_inventory_summary",
+      "arguments": {},
+      "status": "pass",
+      "actual": {
+        "product_count": 8,
+        "total_units": 70,
+        "low_stock_count": 4,
+        "out_of_stock_count": 1,
+        "inventory_value_minor": 22260000,
+        "currency": "PKR",
+        "inventory_value_pkr": "222600.00"
+      },
+      "latency_ms": 10.55
+    },
+    {
+      "id": "T11",
+      "case": "Unknown SKU",
+      "tool": "get_product_details",
+      "arguments": {
+        "sku": "P999"
+      },
+      "status": "pass",
+      "actual": {
+        "is_error": true
+      },
+      "latency_ms": 3.97
+    },
+    {
+      "id": "T12",
+      "case": "Invalid requested quantity",
+      "tool": "check_stock",
+      "arguments": {
+        "sku": "P002",
+        "requested_quantity": -1
+      },
+      "status": "pass",
+      "actual": {
+        "is_error": true
+      },
+      "latency_ms": 6.75
+    },
+    {
+      "id": "T13",
+      "case": "Reversed dates",
+      "tool": "get_sales_summary",
+      "arguments": {
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-01"
+      },
+      "status": "pass",
+      "actual": {
+        "is_error": true
+      },
+      "latency_ms": 3.41
+    },
+    {
+      "id": "T14",
+      "case": "SQL-like search treated as input",
+      "tool": "search_products",
+      "arguments": {
+        "query": "' OR 1=1 --"
+      },
+      "status": "pass",
+      "actual": {
+        "count": 0,
+        "products": []
+      },
+      "latency_ms": 13.64
+    },
+    {
+      "id": "T15",
+      "case": "First seven days' revenue",
+      "tool": "get_sales_summary",
+      "arguments": {
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-07"
+      },
+      "status": "pass",
+      "actual": {
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-07",
+        "sales_count": 7,
+        "units_sold": 19,
+        "revenue_minor": 5280000,
+        "currency": "PKR",
+        "revenue_pkr": "52800.00"
+      },
+      "latency_ms": 8.99
+    }
+  ],
+  "agent": [],
+  "tools_summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "review": 0,
+    "errors": 0,
+    "pass_rate_pct": 100.0,
+    "median_latency_ms": 11.85
+  },
+  "agent_summary": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "review": 0,
+    "errors": 0,
+    "pass_rate_pct": null,
+    "median_latency_ms": null
+  }
+}

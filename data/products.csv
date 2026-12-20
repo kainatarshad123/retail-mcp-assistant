@@ -1,0 +1,9 @@
+sku,name,category,price_minor,stock_quantity,reorder_threshold
+P001,USB Keyboard,Accessories,250000,3,5
+P002,Wireless Mouse,Accessories,180000,2,5
+P003,Headphones,Audio,450000,15,5
+P004,HDMI Cable,Cables,90000,0,5
+P005,USB Flash Drive,Storage,120000,25,10
+P006,Laptop Stand,Accessories,350000,8,5
+P007,USB-C Charger,Power,280000,5,5
+P008,Bluetooth Speaker,Audio,600000,12,4

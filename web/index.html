@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<title>RetailMCP — Business Workspace</title>
+<link rel="stylesheet" href="/assets/styles.css?v=balanced-assistant-1">
+<script src="/assets/app.js?v=balanced-assistant-1" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#overview" aria-label="RetailMCP overview"><span class="brand-mark" aria-hidden="true"><span class="ledger-mark"><i></i><i></i><i></i></span></span><span class="brand-word">Retail<span class="brand-em">MCP</span></span></a>
+    <nav class="nav" aria-label="Workspace">
+      <button data-page="overview" class="nav-item active" aria-label="Overview"><span class="nav-glyph grid-glyph"></span><span>Overview</span></button>
+      <button data-page="inventory" class="nav-item" aria-label="Inventory"><span class="nav-glyph box-glyph"></span><span>Inventory</span><span id="nav-low" class="nav-count" hidden></span></button>
+      <button data-page="sales" class="nav-item" aria-label="Sales"><span class="nav-glyph sales-glyph"></span><span>Sales</span></button>
+      <button data-page="assistant" class="nav-item" aria-label="AI assistant"><span class="nav-glyph chat-glyph"></span><span>AI assistant</span></button>
+    </nav>
+    <div class="rail-bottom">
+      <div class="connection"><span id="connection-dot" class="status-dot waiting"></span><div><strong id="connection-text">Checking MCP</strong><small id="connection-sub">Local workspace</small></div></div>
+      <div class="rail-footer"><span>Sample business data</span></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="toolbar-start">
+        <button id="rail-toggle" class="icon-btn rail-toggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true"><span class="sidebar-glyph" aria-hidden="true"></span></button>
+        <div class="breadcrumb"><strong id="breadcrumb">Overview</strong></div>
+      </div>
+      <div class="top-actions">
+        <div class="assistant-actions" id="assistant-actions" hidden>
+          <button id="toggle-trace" class="toolbar-btn" type="button" aria-expanded="false" aria-label="Tool activity"><span class="full-label">Tool activity</span><span class="compact-label">Tools</span><span class="activity-count" id="activity-count">0</span></button>
+          <button id="clear-chat" class="toolbar-btn new-chat" type="button" aria-label="New chat"><span aria-hidden="true">＋</span><span class="full-label">New chat</span><span class="compact-label">New</span></button>
+        </div>
+        <span class="local-tag"><span class="small-dot"></span>Local · PKR</span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button>
+        <button id="refresh" class="icon-btn" type="button" aria-label="Refresh business data" title="Refresh business data">↻</button>
+      </div>
+    </header>
+    <div id="global-error" class="error-box" role="alert" hidden></div>
+    <section id="page-overview" class="page overview">
+      <div class="page-heading">
+        <div><p class="overline" id="today-label">BUSINESS OVERVIEW</p><h1>Your business, at a glance.</h1><p class="subline">Track sales, stock levels and what needs your attention.</p></div>
+        <button class="primary" data-page="assistant">Ask assistant <span class="button-arrow">↗</span></button>
+      </div>
+      <div class="loading" id="dashboard-loading">Retrieving business data through MCP…</div>
+      <div id="dashboard-data" hidden>
+        <section class="metrics" aria-label="Business metrics">
+          <div class="metric"><span>Total products</span><strong id="metric-products">—</strong><small>Distinct products</small></div>
+          <div class="metric"><span>Units in stock</span><strong id="metric-units">—</strong><small>Available inventory</small></div>
+          <div class="metric"><span>Needs attention</span><strong id="metric-low" class="accent">—</strong><small id="metric-out">—</small></div>
+          <div class="metric"><span>Inventory value</span><strong id="metric-value">—</strong><small>Retail value · PKR</small></div>
+        </section>
+        <div class="overview-grid">
+          <article class="panel sales-panel">
+            <div class="panel-heading"><div><h2>Sales performance</h2><p id="sales-period">Month to date</p></div><button class="text-btn" data-page="sales">Sales analytics ↗</button></div>
+            <div class="sales-total">
+              <div><div class="amount"><span>PKR</span> <strong id="metric-revenue">—</strong></div><p>Total revenue</p></div>
+              <div class="sales-meta"><div><strong id="sales-records">—</strong><small>Sales records</small></div><div><strong id="sales-units">—</strong><small>Units sold</small></div></div>
+            </div>
+            <div class="chart-label"><span class="chart-key"></span> Cumulative revenue <span id="chart-note">PKR</span></div>
+            <div class="chart-wrap"><canvas id="sales-chart" aria-label="Cumulative revenue from the first day of the month through today" role="img"></canvas></div>
+            <details class="chart-detail"><summary>View daily sales data</summary><div id="daily-data" class="daily-data"></div></details>
+          </article>
+          <article class="panel stock-panel">
+            <div class="panel-heading"><div><h2>Inventory health</h2><p>Products by stock status</p></div><button class="text-btn" data-page="inventory">View inventory ↗</button></div>
+            <div class="health-total"><strong id="health-total">—</strong><span>products</span></div>
+            <div class="health-bar" aria-hidden="true"><span class="health-good" id="bar-good"></span><span class="health-low" id="bar-low"></span><span class="health-out" id="bar-out"></span></div>
+            <ul class="health-list"><li><span class="legend good"></span>Healthy stock <strong id="health-good">—</strong></li><li><span class="legend low"></span>At/below threshold, in stock <strong id="health-low">—</strong></li><li><span class="legend out"></span>Out of stock <strong id="health-out">—</strong></li></ul>
+            <div class="attention-box"><div class="attention-symbol" aria-hidden="true"><span class="ledger-mark"><i></i><i></i><i></i></span></div><div><strong>Decide what to restock.</strong><p>Ask your assistant for a prioritized inventory review.</p><button class="text-btn accent" data-prompt="Which products need restocking? Sort by urgency.">Get recommendations ↗</button></div></div>
+          </article>
+        </div>
+        <article class="panel restock-panel">
+          <div class="panel-heading"><div><h2>Restocking priorities</h2><p id="restock-count">Products at or below their reorder threshold.</p></div><div class="panel-actions"><button class="secondary" id="export-restock" disabled>Export CSV ↓</button><button class="secondary" data-page="inventory">Open inventory ↗</button></div></div>
+          <div class="table-scroll"><table><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Available</th><th>Reorder level</th><th>Status</th><th><span class="sr-only">Details</span></th></tr></thead><tbody id="restock-rows"></tbody></table></div>
+        </article>
+      </div>
+    </section>
+    <section id="page-inventory" class="page inventory-page" hidden>
+      <div class="page-heading"><div><h1>Inventory</h1><p class="subline">Find products, inspect pricing and check availability.</p></div><button class="secondary" data-page="assistant">Ask assistant ↗</button></div>
+      <div class="inventory-grid">
+        <article class="panel catalog-panel">
+          <div class="panel-heading"><div><h2>Product search</h2><p>Search by name, SKU or category.</p></div></div>
+          <form id="search-form" class="search-form"><span class="search-icon"></span><input id="search-query" type="search" placeholder="Search products…" maxlength="100" required><button class="primary" type="submit">Search</button></form>
+          <div id="search-status" class="muted" aria-live="polite">Choose a product from the restocking list, or search your catalog.</div>
+          <div class="table-scroll"><table><thead><tr><th>Product</th><th>SKU</th><th>Stock</th><th>Price (PKR)</th><th></th></tr></thead><tbody id="search-results"></tbody></table></div>
+          <div class="catalog-restock"><h3>Needs attention</h3><div id="inventory-watch"></div></div>
+        </article>
+        <article class="panel details-panel">
+          <div class="panel-heading"><div><h2>Stock check</h2><p>Check a requested quantity against live stock.</p></div></div>
+          <form id="stock-form" class="stock-form"><label for="sku-input">Product SKU</label><input id="sku-input" placeholder="e.g. P003" maxlength="50" required><label for="quantity-input">Requested quantity</label><input id="quantity-input" type="number" min="1" max="100000" value="1" required><button class="primary" type="submit">Check availability</button></form>
+          <div id="product-result" class="product-result" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+    <section id="page-sales" class="page sales-page" hidden>
+      <div class="page-heading"><div><h1>Sales analytics</h1><p class="subline">Compare revenue and sales activity across any period of up to 90 days.</p></div><button class="secondary" id="export-sales" disabled>Export CSV ↓</button></div>
+      <article class="panel range-panel">
+        <form id="sales-form" class="range-form">
+          <div><label for="sales-start">From</label><input id="sales-start" type="date" required></div>
+          <div><label for="sales-end">To</label><input id="sales-end" type="date" required></div>
+          <div class="range-actions"><button class="secondary" type="button" id="sales-month">This month</button><button class="primary" type="submit" id="run-sales">Run report ↗</button></div>
+        </form>
+        <p id="sales-error" class="form-error" role="alert" hidden></p>
+      </article>
+      <div id="sales-loading" class="loading" hidden>Retrieving and comparing sales through MCP…</div>
+      <div id="sales-report" hidden>
+        <div class="report-context"><span id="report-period"></span><span id="report-comparison"></span></div>
+        <section class="metrics sales-metrics" aria-label="Sales report metrics">
+          <div class="metric"><span>Revenue · PKR</span><strong id="report-revenue">—</strong><small id="report-change">—</small></div>
+          <div class="metric"><span>Sales records</span><strong id="report-records">—</strong><small id="report-prior-records">—</small></div>
+          <div class="metric"><span>Units sold</span><strong id="report-units">—</strong><small id="report-prior-units">—</small></div>
+          <div class="metric"><span>Average sale · PKR</span><strong id="report-average">—</strong><small>Revenue ÷ sales records</small></div>
+        </section>
+        <div class="report-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Revenue across the period</h2><p id="report-granularity">Daily revenue · PKR</p></div><span class="chart-key" aria-hidden="true"></span></div>
+            <div class="report-chart-wrap"><canvas id="report-chart" role="img" aria-label="Revenue by dates for the selected period; exact values are in the table below"></canvas></div>
+          </article>
+          <article class="panel comparison-card">
+            <div class="panel-heading"><div><h2>Period comparison</h2><p>Previous equal-length period</p></div></div>
+            <div class="comparison-item"><span>Selected period</span><strong id="compare-current">—</strong><div class="comparison-track"><i id="compare-current-bar"></i></div></div>
+            <div class="comparison-item"><span>Previous period</span><strong id="compare-prior">—</strong><div class="comparison-track"><i id="compare-prior-bar"></i></div></div>
+            <div class="comparison-result"><span>Revenue difference</span><strong id="compare-diff">—</strong><small id="compare-explain">—</small></div>
+            <button id="ask-sales" class="secondary" type="button">Ask AI about this period ↗</button>
+          </article>
+        </div>
+        <article class="panel report-table-panel">
+          <div class="panel-heading"><div><h2>Period breakdown</h2><p>Exact figures returned by MCP.</p></div><span id="report-row-count" class="muted"></span></div>
+          <div class="table-scroll"><table><thead><tr><th>Period</th><th>Sales records</th><th>Units sold</th><th>Revenue (PKR)</th></tr></thead><tbody id="report-rows"></tbody></table></div>
+        </article>
+      </div>
+    </section>
+    <section id="page-assistant" class="assistant-page" hidden>
+      
+      <div class="assistant-layout">
+        <div class="conversation is-empty">
+          <div id="message-scroll" class="message-scroll">
+            <div id="chat-welcome" class="chat-welcome">
+              <div class="assistant-mark" aria-hidden="true"><span class="ledger-mark"><i></i><i></i><i></i></span></div>
+              <h1>What would you like to know?</h1>
+              <p>Search your inventory, check product availability, or understand your sales.</p>
+              <div class="prompt-grid">
+                <button data-prompt="Can I fulfill an order of five wireless mice? Find the product and check stock."><strong>Check an order</strong><small>Can I fulfill 5 wireless mice?</small><span class="prompt-arrow">↗</span></button>
+                <button data-prompt="Which products need restocking? Sort by urgency."><strong>Plan restocking</strong><small>Which products are running low?</small><span class="prompt-arrow">↗</span></button>
+                <button data-prompt="What is this month's revenue and number of units sold?"><strong>Review sales</strong><small>How are sales this month?</small><span class="prompt-arrow">↗</span></button>
+              </div>
+            </div>
+            <div id="messages" class="messages" aria-live="polite"></div>
+          </div>
+          <div class="composer-wrap"><form id="chat-form" class="composer"><textarea id="question" rows="1" maxlength="3000" placeholder="Ask about your business…" aria-label="Ask about your business" required></textarea><div class="composer-bottom"><span><span class="small-dot"></span><span id="composer-model">Gemini · MCP tools</span></span><button id="send" class="send-button" type="submit" aria-label="Send question">↑</button></div></form><p class="privacy">Read-only MCP · Recent chat and tool results are sent to Gemini.</p></div>
+        </div>
+        <aside id="trace-panel" class="trace-panel" hidden><div class="trace-heading"><div><h3>Tool activity</h3><p>Actual MCP execution details</p></div><button class="icon-btn" id="close-trace" aria-label="Close tool activity">×</button></div><div id="trace-content" class="trace-content"><p class="muted">Send a business question to inspect tool activity here.</p></div></aside>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

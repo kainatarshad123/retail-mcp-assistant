@@ -5,16 +5,31 @@ venv/
 # Python cache
 __pycache__/
 *.pyc
+*.pyo
 
 # Environment variables and secrets
 .env
+.env.*
+!.env.example
 
 # Generated databases
 *.db
 *.sqlite3
+*.db-wal
+*.db-shm
 
 # Testing cache
 .pytest_cache/
+.coverage
+htmlcov/
+
+# Editor settings
+.vscode/
+.idea/
 
 # Logs
 *.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
